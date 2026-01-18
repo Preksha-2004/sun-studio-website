@@ -1,0 +1,246 @@
+/* =========================
+   Sun Studio — Final Updated style.css
+   ========================= */
+:root {
+  --header-h: 72px;
+  --footer-h: 60px;
+  --gold: #ffb300;
+  --gold-legacy: #ffd700;
+  --text: #fff;
+  --muted: rgba(255,255,255,0.85);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.site-header {
+  background-color: var(--gold-legacy);
+  height: var(--header-h);
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.site-title {
+  font-size: 28px;
+  font-weight: 900;   /* 👈 makes Sun Studio bold */
+  color: #000;
+  letter-spacing: 0.5px;
+}
+/* NAV */
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 18px;
+  align-items: center;
+}
+.main {
+  flex: 1;
+  padding-top: 30px;  
+}
+
+.main-nav ul li a {
+  text-decoration: none;
+  color: #222;
+  padding: 8px 12px;
+  font-weight: bold;
+}
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.logout-btn {
+  background: red ;
+  color: #fff !important;
+  border-radius: 6px;
+}
+
+/* HERO BACKGROUND */
+.hero {
+  min-height: calc(100vh - var(--header-h) - var(--footer-h));
+  background-image: url('../assets/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+.hero-box {
+  width: 92%;
+  max-width: 1200px;
+  padding: 30px;
+  background: rgba(0,0,0,0.55);
+  border-radius: 16px;
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+/* Welcome Title */
+.hero-welcome {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.hero-welcome h1 {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.hero-welcome span {
+  color: var(--gold);
+}
+
+/* =================== MAIN LAYOUT =================== */
+.center-card {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* LEFT COLUMN */
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 240px;
+}
+
+.small-box {
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #fff;
+}
+
+.studio-logo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #fff;
+}
+
+/* =================== RIGHT TEXT =================== */
+.right-text {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  padding: 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.right-text h2 {
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.about-text {
+  margin-top: 26px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* LOCATION BOX */
+.location-box {
+  display: flex; /* FIX so gap works */
+  flex-direction: column;
+  background: rgba(255,255,255,0.05);
+  padding: 14px 20px;
+  border-radius: 12px;
+  gap: 25px;
+}
+
+.location-box h3 {
+  font-size: 20px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.location-box p {
+  font-size: 15px;
+  opacity: 0.95;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--gold-legacy);
+  height: var(--footer-h);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+/* ================= SIMPLE PAGE ANIMATIONS ================= */
+
+/* Reusable fade-up animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.fade-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.fade-delay-2 {
+  animation-delay: 0.4s;
+}
+
+.fade-delay-3 {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

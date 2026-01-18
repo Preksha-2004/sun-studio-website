@@ -1,0 +1,131 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+/* ================= HEADER ================= */
+.site-header {
+    background: #ffd400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* NAVBAR */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #000;
+}
+
+.main-nav a.active {
+    border-bottom: 3px solid #000;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: #fff !important;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title {
+    text-align: center;
+    padding: 40px 0 20px;
+}
+
+.page-title h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+/* ================= GALLERY ================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 40px;
+}
+
+.photo-box {
+    position: relative;
+    height: 240px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease;
+}
+
+.photo-box:hover {
+    transform: translateY(-8px);
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+/* TITLE ON HOVER */
+.tag {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.photo-box:hover .tag {
+    opacity: 1;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+    background: #ffd400;
+    text-align: center;
+    padding: 20px ;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

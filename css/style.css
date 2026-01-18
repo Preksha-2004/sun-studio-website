@@ -10,7 +10,7 @@
   --muted: rgba(255,255,255,0.85);
 }
 
-/* RESET */
+/* ================= RESET ================= */
 * {
   margin: 0;
   padding: 0;
@@ -18,14 +18,20 @@
   font-family: Arial, sans-serif;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   background-color: #f5f5f5;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 .site-header {
   background-color: var(--gold-legacy);
   height: var(--header-h);
@@ -33,6 +39,7 @@ body {
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
   display: flex;
   align-items: center;
+  gap: 20px;
 }
 
 .header-flex {
@@ -44,20 +51,17 @@ body {
 
 .site-title {
   font-size: 28px;
-  font-weight: 900;   /* 👈 makes Sun Studio bold */
+  font-weight: 900;
   color: #000;
   letter-spacing: 0.5px;
 }
-/* NAV */
+
+/* ================= NAV ================= */
 .main-nav ul {
   display: flex;
   list-style: none;
   gap: 18px;
   align-items: center;
-}
-.main {
-  flex: 1;
-  padding-top: 30px;  
 }
 
 .main-nav ul li a {
@@ -66,18 +70,19 @@ body {
   padding: 8px 12px;
   font-weight: bold;
 }
-.logo {
-  font-size: 28px;
-  font-weight: 900;
-}
 
 .logout-btn {
-  background: red ;
+  background: red;
   color: #fff !important;
   border-radius: 6px;
 }
 
-/* HERO BACKGROUND */
+.main {
+  flex: 1;
+  padding-top: 30px;
+}
+
+/* ================= HERO ================= */
 .hero {
   min-height: calc(100vh - var(--header-h) - var(--footer-h));
   background-image: url('../assets/bg.jpg');
@@ -107,7 +112,7 @@ body {
   color: white;
 }
 
-/* Welcome Title */
+/* ================= HERO TEXT ================= */
 .hero-welcome {
   text-align: center;
   margin-bottom: 16px;
@@ -122,14 +127,14 @@ body {
   color: var(--gold);
 }
 
-/* =================== MAIN LAYOUT =================== */
+/* ================= MAIN LAYOUT ================= */
 .center-card {
   display: flex;
   gap: 30px;
   align-items: flex-start;
 }
 
-/* LEFT COLUMN */
+/* LEFT */
 .left-stack {
   display: flex;
   flex-direction: column;
@@ -147,14 +152,7 @@ body {
   align-items: center;
 }
 
-.photo-img {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 5px solid #fff;
-}
-
+.photo-img,
 .studio-logo {
   width: 160px;
   height: 160px;
@@ -163,7 +161,7 @@ body {
   border: 5px solid #fff;
 }
 
-/* =================== RIGHT TEXT =================== */
+/* RIGHT */
 .right-text {
   flex: 1;
   background: rgba(255,255,255,0.06);
@@ -171,7 +169,7 @@ body {
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  gap: 100px;
+  gap: 60px;
 }
 
 .right-text h2 {
@@ -185,62 +183,194 @@ body {
   line-height: 1.6;
 }
 
-/* LOCATION BOX */
+/* ================= LOCATION ================= */
 .location-box {
-  display: flex; /* FIX so gap works */
+  display: flex;
   flex-direction: column;
   background: rgba(255,255,255,0.05);
   padding: 14px 20px;
   border-radius: 12px;
-  gap: 25px;
+  gap: 20px;
 }
 
 .location-box h3 {
   font-size: 20px;
   color: var(--gold);
-  margin-bottom: 6px;
 }
 
 .location-box p {
   font-size: 15px;
-  opacity: 0.95;
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
 .site-footer {
   background: var(--gold-legacy);
   height: var(--footer-h);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-weight: bold;
 }
-/* ================= SIMPLE PAGE ANIMATIONS ================= */
 
-/* Reusable fade-up animation */
-.fade-up {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 1s ease forwards;
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .header-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .center-card {
+    flex-direction: column;
+  }
+
+  .left-stack {
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .right-text {
+    width: 100%;
+  }
 }
 
-.fade-delay-1 {
-  animation-delay: 0.2s;
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  :root {
+    --header-h: auto;
+    --footer-h: auto;
+  }
+
+  .site-header {
+    height: auto;
+    padding: 12px;
+  }
+
+  .site-title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 20px 10px;
+  }
+
+  .hero-box {
+    padding: 20px;
+    width: 100%;
+  }
+
+  .hero-welcome h1 {
+    font-size: 30px;
+  }
+
+  .center-card {
+    gap: 20px;
+  }
+
+  .left-stack {
+    gap: 15px;
+  }
+
+  .small-box {
+    width: 120px;
+    height: 120px;
+  }
+
+  .photo-img,
+  .studio-logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .right-text {
+    gap: 30px;
+    padding: 15px;
+  }
+
+  .right-text h2 {
+    font-size: 20px;
+  }
+
+  .about-text {
+    font-size: 14px;
+  }
+
+  .location-box h3 {
+    font-size: 16px;
+  }
+
+  .location-box p {
+    font-size: 13px;
+  }
+
+  .site-footer {
+    padding: 15px;
+    height: auto;
+  }
 }
 
-.fade-delay-2 {
-  animation-delay: 0.4s;
-}
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
 
-.fade-delay-3 {
-  animation-delay: 0.6s;
-}
+  .main-nav ul {
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .main-nav ul li a {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .logout-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .hero-welcome h1 {
+    font-size: 24px;
+  }
+
+  .left-stack {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .small-box {
+    width: 100px;
+    height: 100px;
+  }
+
+  .photo-img,
+  .studio-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .right-text {
+    gap: 20px;
+  }
+
+  .right-text h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .about-text,
+  .location-box p {
+    font-size: 12px;
+    text-align: center;
   }
 }

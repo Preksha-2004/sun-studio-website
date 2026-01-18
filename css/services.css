@@ -11,6 +11,12 @@
 body {
     font-family: Arial, sans-serif;
     background: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #333;
 }
 /* =========================
    HEADER
@@ -21,20 +27,30 @@ body {
     align-items: center;
     padding: 20px 60px;
     background: #ffd700; /* Golden yellow */
-    color: #000;         /* Black text */
+    color: #000;
     position: sticky;
     top: 0;
     z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
 }
+
+.site-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
 .page-title span {
     font-weight: 800;
 }
 
-
 .site-header .logo {
     font-size: 28px;
     font-weight: 900;
-    color: #000;    
+    color: #000;
 }
 
 .main-nav ul {
@@ -54,7 +70,7 @@ body {
 
 .main-nav ul li a:hover,
 .main-nav ul li a.active {
-    color: #333; /* highlight color */
+    color: #333;
 }
 
 /* LOGOUT BUTTON */
@@ -66,11 +82,10 @@ body {
 }
 
 /* ===== SERVICES SECTION ===== */
-
-
 .services-section {
     padding: 80px 60px;
     background: #f4f4f4;
+    flex: 1;
 }
 header .site-title {
   font-weight: 900 !important;
@@ -146,13 +161,13 @@ header .site-title {
 }
 .site-footer {
     text-align: center;
-    padding: 20px 0;
-   background: #ffd700; /* Golden yellow */
+    padding: 20px;
+    background: #ffd700; /* Golden yellow */
     color: #000;  
     font-size: 14px;
-}
-.main-nav {
-    margin-left: auto;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
 }
 
 /* ================= FOOTER (SAFE) ================= */
@@ -163,22 +178,149 @@ header .site-title {
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
+    .site-header {
+        padding: 15px 40px;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .services-section {
+        padding: 60px 40px;
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+    .site-header {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .site-header .logo {
+        font-size: 22px;
+    }
+
+    .main-nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .main-nav ul li a {
+        padding: 5px 8px;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
     .services-section {
-        padding: 60px 20px;
+        padding: 60px 30px;
     }
 
     .services-section .page-title {
-        font-size: 34px;
+        font-size: 36px;
+    }
+
+    .services-section .page-subtitle {
+        font-size: 15px;
+    }
+
+    .service-card img {
+        height: 220px;
+    }
+
+    .service-card h3 {
+        font-size: 18px;
+        padding: 14px;
+    }
+
+    .service-card p {
+        font-size: 13px;
+        padding: 14px 16px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        padding: 10px 15px;
+        height: auto;
+    }
+
+    .site-header .logo {
+        font-size: 18px;
+    }
+
+    .main-nav ul {
+        flex-direction: row;
+        gap: 6px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav ul li a {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+
+    .logout-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .services-section {
+        padding: 40px 15px;
+    }
+
+    .services-section .page-title {
+        font-size: 26px;
+    }
+
+    .services-section .page-subtitle {
+        font-size: 13px;
+        margin-bottom: 30px;
     }
 
     .services-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 20px;
+    }
+
+    .service-card img {
+        height: 200px;
+    }
+
+    .service-card h3 {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .service-card p {
+        font-size: 12px;
+        padding: 12px 14px 14px;
+    }
+
+    .site-footer {
+        padding: 12px 10px;
+        font-size: 11px;
     }
 }

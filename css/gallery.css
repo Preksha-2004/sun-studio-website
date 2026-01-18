@@ -9,6 +9,9 @@
 body {
     font-family: Arial, sans-serif;
     background: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* ================= HEADER ================= */
@@ -18,27 +21,43 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 20px 60px;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 26px;
-    font-weight: bold;
+    font-size: 28px;
+    font-weight: 900;
+    color: #000;
 }
 
 /* NAVBAR */
+.main-nav {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
 .main-nav ul {
     list-style: none;
     display: flex;
     gap: 25px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
 }
 
-.main-nav a {
+.main-nav li a {
     text-decoration: none;
     font-weight: bold;
     color: #000;
+    transition: color 0.3s;
 }
 
-.main-nav a.active {
+.main-nav li a:hover,
+.main-nav li a.active {
+    color: #333;
     border-bottom: 3px solid #000;
 }
 
@@ -64,18 +83,21 @@ body {
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 15px;
     padding: 40px;
+    flex: 1;
+    grid-auto-rows: minmax(300px, auto);
 }
 
 .photo-box {
     position: relative;
-    height: 240px;
+    height: 100%;
     background: #fff;
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     transition: transform 0.4s ease;
+    min-height: 300px;
 }
 
 .photo-box:hover {
@@ -112,20 +134,142 @@ body {
 .site-footer {
     background: #ffd400;
     text-align: center;
-    padding: 20px ;
+    padding: 20px;
     font-weight: bold;
-    margin-top: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .site-header {
+        padding: 15px 40px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
     .gallery {
         grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 30px;
+        grid-auto-rows: minmax(280px, auto);
+    }
+
+    .page-title h1 {
+        font-size: 32px;
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 768px) {
+    .site-header {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .main-nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .main-nav li a {
+        padding: 5px 8px;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
     .gallery {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 20px;
+        grid-auto-rows: minmax(250px, auto);
+    }
+
+    .page-title h1 {
+        font-size: 26px;
+    }
+
+    .photo-box {
+        min-height: 250px;
+    }
+
+    .tag {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        padding: 10px 15px;
+        height: auto;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .main-nav ul {
+        flex-direction: row;
+        gap: 6px;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav li a {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+
+    .logout-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .page-title {
+        padding: 20px 0 15px;
+    }
+
+    .page-title h1 {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+        grid-auto-rows: minmax(200px, auto);
+    }
+
+    .photo-box {
+        min-height: 200px;
+    }
+
+    .tag {
+        font-size: 14px;
+    }
+
+    .site-footer {
+        padding: 15px 10px;
+        font-size: 12px;
+        margin: 0;
+        width: 100%;
+        box-sizing: border-box;
     }
 }
